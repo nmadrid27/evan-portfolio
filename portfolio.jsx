@@ -4,7 +4,7 @@ import { useTweaks, TweaksPanel, TweakSection, TweakRadio, TweakColor } from './
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "accent": "#e85a2c",
   "density": "comfortable",
-  "mode": "light",
+  "mode": "dark",
   "displayFont": "Inter"
 } /*EDITMODE-END*/;
 
@@ -343,11 +343,6 @@ function IndexView({ accent, onOpen }) {
     <>
       <section style={{ padding: "72px 0 48px", borderBottom: "1px solid var(--rule)" }}>
         <div className="grid">
-          <div style={{ gridColumn: "span 12", marginBottom: 40 }} className="uc muted">
-            <span>Portfolio · v1.0</span>
-            <span style={{ margin: "0 16px" }}>·</span>
-            <span>SCAD · Applied AI + Service Design</span>
-          </div>
           <h1
             className="display"
             style={{
@@ -368,7 +363,7 @@ function IndexView({ accent, onOpen }) {
           </h1>
           <p
             style={{
-              gridColumn: "5 / span 7",
+              gridColumn: "1 / span 7",
               fontSize: 14,
               lineHeight: 1.6,
               marginTop: 40,
