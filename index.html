@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-density="comfortable">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Evan Madrid — Portfolio</title>
+<meta name="description" content="Evan Madrid — Applied AI + Service Design at SCAD. Six case studies on AI as a material for service systems: shipped, in progress, and shelved." />
+<meta name="author" content="Evan Madrid" />
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1c1b18" media="(prefers-color-scheme: dark)" />
+<link rel="canonical" href="https://evanmadrid.com/" />
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Evan Madrid — Portfolio" />
+<meta property="og:description" content="Designing where AI meets service. Six case studies in Applied AI + Service Design at SCAD." />
+<meta property="og:image" content="assets/bricked/00-hero.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Evan Madrid — Portfolio" />
+<meta name="twitter:description" content="Designing where AI meets service. Six case studies in Applied AI + Service Design at SCAD." />
+<meta name="twitter:image" content="assets/bricked/00-hero.png" />
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fafaf7'/%3E%3Ctext x='50%25' y='52%25' text-anchor='middle' dominant-baseline='central' font-family='Inter,system-ui,sans-serif' font-weight='800' font-size='18' fill='%23e85a2c'%3EE%3C/text%3E%3C/svg%3E" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;700;900&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --paper: oklch(98% 0.005 90);
+    --ink: oklch(18% 0.01 90);
+    --ink-2: oklch(40% 0.01 90);
+    --ink-3: oklch(60% 0.01 90);
+    --rule: oklch(85% 0.005 90);
+    --accent: oklch(62% 0.18 30);
+    --placeholder-a: oklch(94% 0.005 90);
+    --placeholder-b: oklch(96% 0.005 90);
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --display: "Inter", -apple-system, system-ui, sans-serif;
+    --space: 1;
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    --paper: oklch(15% 0.005 90);
+    --ink: oklch(96% 0.005 90);
+    --ink-2: oklch(75% 0.005 90);
+    --ink-3: oklch(55% 0.005 90);
+    --rule: oklch(28% 0.005 90);
+    --placeholder-a: oklch(22% 0.005 90);
+    --placeholder-b: oklch(20% 0.005 90);
+    color-scheme: dark;
+  }
+
+  [data-density="tight"] { --space: 0.75; }
+  [data-density="comfortable"] { --space: 1; }
+  [data-density="roomy"] { --space: 1.3; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    font-feature-settings: "ss01", "ss02";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { margin: 0; font-weight: 500; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Buttons that look like links / nav items */
+  .link-btn {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+    text-align: inherit;
+  }
+  .link-btn:hover { color: var(--accent); }
+  .pager:hover .uc { color: var(--accent); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: calc(24px * var(--space));
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  @media (max-width: 640px) {
+    .grid { padding: 0 20px; }
+  }
+
+  .mono { font-family: var(--mono); }
+  .display { font-family: var(--display); }
+  .uc { text-transform: uppercase; letter-spacing: 0.08em; }
+  .muted { color: var(--ink-3); }
+  .ink-2 { color: var(--ink-2); }
+
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    color: var(--ink-2);
+    background: transparent;
+  }
+  .badge.wip { border-color: var(--accent); color: var(--accent); }
+  .badge.shelved { color: var(--ink-3); }
+  .badge.shipped { border-color: var(--ink); color: var(--ink); }
+
+  /* Image frame */
+  .img-frame {
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .card-cover .img-frame { border: 0; }
+
+  .placeholder {
+    background: repeating-linear-gradient(
+      135deg,
+      var(--placeholder-a),
+      var(--placeholder-a) 6px,
+      var(--placeholder-b) 6px,
+      var(--placeholder-b) 12px
+    );
+    border: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-align: center;
+    padding: 24px;
+  }
+
+  /* Card grid */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(32px * var(--space)) calc(24px * var(--space));
+  }
+  @media (max-width: 980px) {
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .card-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.18s ease;
+  }
+  .card:hover { transform: translateY(-2px); color: inherit; }
+  .card-cover {
+    position: relative;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    transition: border-color 0.18s ease;
+  }
+  .card:hover .card-cover { border-color: var(--ink); }
+  .card-cover .placeholder { border: 0; }
+  .card-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--paper);
+  }
+  .card-num {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+    background: var(--paper);
+    padding: 3px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+  .card-meta { padding-top: 14px; }
+  .card-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .card-arrow {
+    font-family: var(--mono);
+    font-size: 16px;
+    color: var(--ink-3);
+    transition: color 0.18s ease, transform 0.18s ease;
+  }
+  .card:hover .card-arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  /* Responsive collapse — inline gridColumn beats unspecified rules,
+     so !important is intentional and scoped to these breakpoints only */
+  @media (max-width: 840px) {
+    main .grid > * { grid-column: 1 / -1 !important; }
+    .artifact-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
+    .artifact-grid > * { grid-column: 1 / -1 !important; }
+    .field { grid-column: 1 / -1 !important; }
+  }
+  @media (min-width: 641px) and (max-width: 840px) {
+    .field { grid-column: span 6 !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/main.jsx"></script>
+</body>
+</html>
